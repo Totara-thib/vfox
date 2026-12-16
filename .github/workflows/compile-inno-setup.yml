@@ -39,7 +39,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Get version-fox version
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         id: version-fox-version
         uses: actions/github-script@v9.0.0
         with:
@@ -47,7 +47,7 @@ jobs:
           result-encoding: string
           script: return "${{ github.ref }}".substring(11)
       - name: Get latest Inno Setup release asset
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         id: inno-setup-release
         uses: actions/github-script@v9.0.0
         with:
@@ -64,13 +64,13 @@ jobs:
             }
             return asset.browser_download_url;
       - name: Install Inno Setup
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         run: |
           curl --retry 10 --retry-all-errors -L -o installer.exe "${{ steps.inno-setup-release.outputs.result }}"
           ./installer.exe /verysilent /allusers /dir=inst
           sleep 60
       - name: Download version-fox packages
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         env:
           VFOX_VERSION: ${{ steps.version-fox-version.outputs.result }}
           DOWNLOAD_URL: https://github.com/${{ github.event.repository.full_name }}/releases/download
@@ -79,7 +79,7 @@ jobs:
           curl -L -o x86_64.zip  ${{ env.DOWNLOAD_URL }}/v${{ env.VFOX_VERSION }}/vfox_${{ env.VFOX_VERSION }}_windows_x86_64.zip  && unzip x86_64.zip
           curl -L -o aarch64.zip ${{ env.DOWNLOAD_URL }}/v${{ env.VFOX_VERSION }}/vfox_${{ env.VFOX_VERSION }}_windows_aarch64.zip && unzip aarch64.zip
       - name: Compile by Inno Setup
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         env:
           VFOX_VERSION: ${{ steps.version-fox-version.outputs.result }}
         run: |
@@ -87,7 +87,7 @@ jobs:
           ./inst/iscc vfox_windows_x86_64.iss
           ./inst/iscc vfox_windows_aarch64.iss
       - name: Upload Inno Setup Assets
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         uses: version-fox/vfox-release-assets@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

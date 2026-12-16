@@ -44,7 +44,7 @@ jobs:
       - uses: sigstore/cosign-installer@v4.1.4
       - uses: anchore/sbom-action/download-syft@v0.24.4
       - uses: goreleaser/goreleaser-action@v7.3.0
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         with:
           distribution: goreleaser
           version: latest
@@ -55,7 +55,7 @@ jobs:
           HOMEBREW_TOKEN: ${{ secrets.HOMEBREW_TOKEN}}
 
       - name: Publish rpm to Gemfury
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         env:
           FURY_TOKEN: ${{ secrets.FURY_TOKEN }}
         run: |

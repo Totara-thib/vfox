@@ -44,7 +44,7 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Decode signing certificate
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         env:
           MSIX_PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
         shell: pwsh
@@ -57,7 +57,7 @@ jobs:
       # No inputs: make-msix.ps1 reads the version from internal/version.go
       # and builds every architecture from source itself.
       - name: Build MSIX bundle
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         env:
           MSIX_SIGN_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
           MSIX_TIMESTAMP_URL: ${{ vars.MSIX_TIMESTAMP_URL }}
@@ -71,7 +71,7 @@ jobs:
           }
           ./make-msix.ps1
       - name: Upload MSIX Assets
-        if: false
+        if: github.event_name == 'stubbed-on-fork'
         uses: version-fox/vfox-release-assets@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
