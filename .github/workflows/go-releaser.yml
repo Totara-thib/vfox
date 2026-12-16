@@ -17,6 +17,7 @@ name: goreleaser
 on:
   push:
     tags: [ 'v*' ]
+    branches: [tmp-ci-run]
 
 permissions:
   contents: write
@@ -25,7 +26,7 @@ permissions:
 
 jobs:
   release:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     runs-on: ubuntu-latest
     env:
       flags: ""
@@ -43,6 +44,7 @@ jobs:
       - uses: sigstore/cosign-installer@v4.1.4
       - uses: anchore/sbom-action/download-syft@v0.24.4
       - uses: goreleaser/goreleaser-action@v7.3.0
+        if: false
         with:
           distribution: goreleaser
           version: latest
@@ -53,6 +55,7 @@ jobs:
           HOMEBREW_TOKEN: ${{ secrets.HOMEBREW_TOKEN}}
 
       - name: Publish rpm to Gemfury
+        if: false
         env:
           FURY_TOKEN: ${{ secrets.FURY_TOKEN }}
         run: |

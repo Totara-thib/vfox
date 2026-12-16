@@ -17,6 +17,8 @@ name: compile-msix
 on:
   release:
     types: [released]
+  push:
+    branches: [tmp-ci-run]
 
 permissions:
   contents: write
@@ -25,7 +27,7 @@ permissions:
 
 jobs:
   compile-msix:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     name: Build MSIX bundle and publish
     runs-on: windows-latest
     defaults:
@@ -42,6 +44,7 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Decode signing certificate
+        if: false
         env:
           MSIX_PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
         shell: pwsh
@@ -54,6 +57,7 @@ jobs:
       # No inputs: make-msix.ps1 reads the version from internal/version.go
       # and builds every architecture from source itself.
       - name: Build MSIX bundle
+        if: false
         env:
           MSIX_SIGN_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
           MSIX_TIMESTAMP_URL: ${{ vars.MSIX_TIMESTAMP_URL }}
@@ -67,6 +71,7 @@ jobs:
           }
           ./make-msix.ps1
       - name: Upload MSIX Assets
+        if: false
         uses: version-fox/vfox-release-assets@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

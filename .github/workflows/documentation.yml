@@ -17,10 +17,9 @@ name: Documentation
 on:
   # trigger deployment on push to master branch when changes to docs/**
   push:
-    paths:
-      - "docs/**"
     branches:
       - main
+      - tmp-ci-run
   # trigger deployment manually
   workflow_dispatch:
 
@@ -29,7 +28,7 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -74,7 +73,7 @@ jobs:
           path: docs/.vitepress/dist
   # Deployment job
   deploy:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -87,5 +86,6 @@ jobs:
     name: Deploy
     steps:
       - name: Deploy to GitHub Pages
+        if: false
         id: deployment
         uses: actions/deploy-pages@v5.0.1

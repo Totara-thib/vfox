@@ -17,7 +17,7 @@ name: License
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
   workflow_dispatch:
 
 concurrency:
@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   license-eye:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
