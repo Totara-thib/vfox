@@ -28,3 +28,8 @@ github:
     # tmp-ci-run only: the fork has no branch ruleset
     branchMustBeProtected:
       enabled: false
+    # tmp-ci-run only: on the fork the owner differs, upstream trusts its own actions
+    githubActionMustComeFromAuthorizedSources:
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - version-fox/vfox-release-assets
