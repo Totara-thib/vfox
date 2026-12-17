@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -65,7 +65,7 @@ jobs:
         uses: codecov/codecov-action@v7.1.1
 
   windows-regressions:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     name: Windows shell and interrupted installation regressions
     runs-on: windows-latest
     timeout-minutes: 15
@@ -101,7 +101,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   nushell:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     name: Nushell integration
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -135,7 +135,7 @@ jobs:
           go test ./cmd/commands -run '^TestNushell' -count=1 -v
 
   fish-completion:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     name: Fish completion integration
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -157,7 +157,7 @@ jobs:
           go test ./cmd -run '^TestFishCompletion$' -count=1 -v
 
   lint:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -265,7 +265,7 @@ jobs:
           "${RUNNER_TEMP}/yamllint/bin/yamllint" --strict --format github .
 
   format:
-    if: github.repository == 'version-fox/vfox'
+    if: github.repository == 'Totara-thib/vfox'
     name: Formatting
     runs-on: ubuntu-latest
     timeout-minutes: 10

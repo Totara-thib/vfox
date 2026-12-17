@@ -25,3 +25,6 @@ github:
     # https://getplumber.io/docs/cli/issues/ISSUE-510
     tagMustBeProtected:
       enabled: false
+    # tmp-ci-run only: the fork has no branch ruleset
+    branchMustBeProtected:
+      enabled: false
